@@ -1,0 +1,7 @@
+name: 'YSE Entity Share Extras'
+type: module
+description: 'Provides jsonapi functions to help with perms'
+core_version_requirement: ^10 || ^11
+package: Views
+dependencies:
+  - drupal:entity_share

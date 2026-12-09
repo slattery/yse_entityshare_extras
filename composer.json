@@ -1,0 +1,9 @@
+{
+  "name": "slattery/yse_entityshare_extras",
+  "type": "drupal-custom-module",
+  "description": "jsonapi functions, etc.",
+  "require": {
+    "php": ">=8.1",
+    "drupal/core": "^10 || ^11"
+  }
+}
