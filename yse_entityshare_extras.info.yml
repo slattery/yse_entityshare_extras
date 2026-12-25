@@ -1,7 +1,9 @@
 name: 'YSE Entity Share Extras'
 type: module
-description: 'Provides jsonapi functions to help with perms'
-core_version_requirement: ^10 || ^11
-package: Views
+description: 'Lets JSON:API filters find unpublished content for users who may view it.'
+package: 'Web services'
+version: v3.0.0
+core_version_requirement: ^11.5
 dependencies:
-  - drupal:entity_share
+  - drupal:jsonapi
+  - entity_share:entity_share
