@@ -2,24 +2,24 @@
 
 /**
  * @file
- * YSE Entity Share module.
- *
- * Provides a jsonapi handler that helps with perms
+ * Lets JSON:API filters find unpublished content for users who may view it.
  */
 
 use Drupal\Core\Access\AccessResult;
 use Drupal\Core\Entity\EntityTypeInterface;
 use Drupal\Core\Session\AccountInterface;
+use Drupal\jsonapi\JsonApiFilter;
 
 /**
  * Implements hook_jsonapi_entity_filter_access().
  */
-function yse_entityshare_extras_jsonapi_entity_filter_access(EntityTypeInterface $entity_type, AccountInterface $account) {
+function yse_entityshare_extras_jsonapi_entity_filter_access(EntityTypeInterface $entity_type, AccountInterface $account): array {
   if ($entity_type->id() === 'node' && $account->hasPermission('view any unpublished content')) {
-    return ([
-      JSONAPI_FILTER_AMONG_ALL => AccessResult::allowed()->cachePerPermissions(),
-      JSONAPI_FILTER_AMONG_PUBLISHED => AccessResult::allowed()->cachePerPermissions(),
-      JSONAPI_FILTER_AMONG_OWN => AccessResult::allowed()->cachePerPermissions(),
-    ]);
+    return [
+      JsonApiFilter::AMONG_ALL => AccessResult::allowed()->cachePerPermissions(),
+      JsonApiFilter::AMONG_PUBLISHED => AccessResult::allowed()->cachePerPermissions(),
+      JsonApiFilter::AMONG_OWN => AccessResult::allowed()->cachePerPermissions(),
+    ];
   }
+  return [];
 }
