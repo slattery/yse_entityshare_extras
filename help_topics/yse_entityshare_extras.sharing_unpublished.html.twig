@@ -1,0 +1,18 @@
+---
+label: 'Sharing unpublished content'
+top_level: true
+---
+<h2>{% trans %}Goal{% endtrans %}</h2>
+<p>{% trans %}Let another site, or any JSON:API client, find unpublished content when its request uses a filter. Without this module, a filtered request leaves out other people's unpublished content, even for a user who may view it.{% endtrans %}</p>
+<h2>{% trans %}Steps{% endtrans %}</h2>
+<ol>
+  <li>{% trans %}On the site that shares the content, install the <em>Content Moderation</em> module. It provides the permission used below.{% endtrans %}</li>
+  <li>{% trans %}Find the user account that the client signs in with, and note its role.{% endtrans %}</li>
+  <li>{% trans %}In the <em>Manage</em> administrative menu, navigate to <em>People</em> &gt; <em>Permissions</em>.{% endtrans %}</li>
+  <li>{% trans %}Give that role <em>View published content</em> and <em>View any unpublished content</em>, then save.{% endtrans %}</li>
+</ol>
+<h2>{% trans %}Things to watch for{% endtrans %}</h2>
+<ul>
+  <li>{% trans %}The role can then view all unpublished content on the site, not only what you share. Don't give this permission to anonymous users.{% endtrans %}</li>
+  <li>{% trans %}Only content items are affected, not media, taxonomy terms or other types.{% endtrans %}</li>
+</ul>
